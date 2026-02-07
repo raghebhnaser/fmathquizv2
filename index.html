@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" class=""><head><script>window.livecodes = window.livecodes || {};</script><title>Untitled Project</title><meta name="title" content="Untitled Project"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="./style.css"><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
+  "imports": {}
+}</script></head><body>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحدي العباقرة - النسخة الشاملة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@900&amp;display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* الثيم الافتراضي (النيون) */
+            --bg-color: #000000;
+            --card-bg: #111;
+            --text-main: white;
+            --accent-color: #00ffff;
+            --sec-color: #ff00ff;
+            --quest-color: #fefe00;
+        }
+
+        /* الثيم 1: ألوان المرح (فاتح) */
+        body.theme-light {
+            --bg-color: #FFFAF0;
+            --card-bg: #ffffff;
+            --text-main: #2D3436;
+            --accent-color: #0984E3;
+            --sec-color: #E84393;
+            --quest-color: #e67e22;
+        }
+
+        /* الثيم 3: فضاء المجرة */
+        body.theme-galaxy {
+            --bg-color: #0f0c29;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --text-main: #ffffff;
+            --accent-color: #a29bfe;
+            --sec-color: #00d2ff;
+            --quest-color: #55efc4;
+        }
+
+        /* الثيم 4: حلوى الأطفال */
+        body.theme-candy {
+            --bg-color: #fd79a8;
+            --card-bg: #fff;
+            --text-main: #6c5ce7;
+            --accent-color: #fab1a0;
+            --sec-color: #ff0000;
+            --quest-color: #ffeaa7;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Cairo', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+
+        @keyframes bounceInUp {
+            0% { transform: translateY(100px) scale(0.8); opacity: 0; }
+            60% { transform: translateY(-10px) scale(1.05); opacity: 1; }
+            100% { transform: translateY(0) scale(1); }
+        }
+        .animate-pop { animation: bounceInUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) both; }
+
+        @keyframes floatUpDown {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .floating { animation: floatUpDown 3s ease-in-out infinite; }
+
+        #setup-screen {
+            background: var(--card-bg);
+            padding: 20px; border-radius: 25px;
+            border: 6px solid var(--accent-color);
+            text-align: center; width: 85%; max-width: 450px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4); z-index: 1000;
+            max-height: 90vh; overflow-y: auto;
+            color: var(--text-main);
+        }
+
+        .input-group { margin-bottom: 12px; text-align: right; }
+        label { display: block; margin-bottom: 3px; color: var(--sec-color); font-size: 1rem; font-weight: bold; }
+
+        select, input {
+            width: 100%; padding: 10px; border-radius: 12px;
+            background: #f1f2f6; border: 2px solid #ced4da; font-family: 'Cairo';
+            color: #333;
+        }
+
+        .ops-selector { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+        .ops-selector label { background: #eee; padding: 4px 10px; border-radius: 15px; font-size: 0.85rem; color: #333; }
+
+        .start-btn {
+            background: linear-gradient(180deg, #FF7675, #D63031);
+            color: white; padding: 12px; font-size: 1.5rem;
+            border-radius: 50px; cursor: pointer; font-weight: 900;
+            border: none; width: 100%; margin-top: 10px;
+        }
+
+        #video-screen {
+            display: none; width: 100vw; height: 100vh;
+            flex-direction: column; justify-content: space-between; align-items: center;
+            position: relative; padding: 30px 10px; box-sizing: border-box;
+            border: 15px solid; animation: rainbowBorder 3s linear infinite;
+        }
+
+        @keyframes rainbowBorder {
+            0% { border-color: var(--sec-color); }
+            50% { border-color: var(--accent-color); }
+            100% { border-color: var(--sec-color); }
+        }
+
+        #question-text {
+            font-size: clamp(3.5rem, 12vw, 7rem);
+            font-weight: 900; color: var(--quest-color);
+            text-shadow: 4px 4px 0px var(--sec-color);
+            margin: 5px 0; text-align: center;
+        }
+
+        #timer-box {
+            font-size: 2.5rem; background: var(--sec-color); color: white;
+            width: 90px; height: 90px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            border: 5px solid white; margin-bottom: 5px;
+        }
+
+        .options-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 12px;
+            width: 95%; 
+            max-width: 800px;
+            margin-bottom: 10px;
+        }
+
+        .option-card {
+            background: var(--card-bg); 
+            border: 5px solid var(--accent-color); 
+            padding: 12px;
+            border-radius: 20px; 
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            text-align: center; position: relative; color: var(--text-main);
+            box-shadow: 0 8px 0 var(--accent-color);
+        }
+
+        /* تعديل: لون الإجابة الصحيحة أخضر فاقع جداً */
+        .option-card.correct-glow {
+            background: #00FF00 !important; 
+            color: #000 !important;
+            border-color: #ffffff !important;
+            box-shadow: 0 0 50px #00FF00, 0 10px 0 #008000;
+            transform: scale(1.1);
+            z-index: 10;
+            animation: shakeCorrect 0.4s infinite;
+        }
+
+        .letter-label {
+            position: absolute; top: -10px; right: -10px;
+            background: var(--quest-color); color: #000; width: 35px; height: 35px;
+            border-radius: 50%; font-size: 1.2rem; 
+            display: flex; justify-content: center; align-items: center; 
+            font-weight: 900; border: 3px solid white;
+        }
+
+        @keyframes shakeCorrect { 0%, 100% { transform: scale(1.1) rotate(0); } 25% { transform: rotate(-3deg); } 75% { transform: rotate(3deg); } }
+
+        .watermark { position: absolute; bottom: 10px; left: 10px; font-size: 0.9rem; opacity: 0.5; color: white; }
+    </style>
+
+
+
+    <div id="setup-screen">
+        <h2 style="color:#D63031; margin:0 0 15px 0;">🎮 إعدادات التحدي 🎮</h2>
+        <div class="input-group">
+            <label>اختر الثيم (الشكل):</label>
+            <select id="theme-select">
+                <option value="default">🌙 ألوان النيون (مظلم)</option>
+                <option value="theme-light">🌈 ألوان المرح (فاتح)</option>
+                <option value="theme-galaxy">🌌 فضاء المجرة (كحلي)</option>
+                <option value="theme-candy">🍭 حلويات باربي (وردي)</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <label>العمليات الحسابية:</label>
+            <div class="ops-selector">
+                <label><input type="checkbox" class="op-check" value="+" checked=""> +</label>
+                <label><input type="checkbox" class="op-check" value="-" checked=""> -</label>
+                <label><input type="checkbox" class="op-check" value="×" checked=""> ×</label>
+                <label><input type="checkbox" class="op-check" value="÷"> ÷</label>
+            </div>
+        </div>
+        <div class="input-group"><label>مستوى الصعوبة:</label><select id="diff-select"><option value="easy">سهل (1-10)</option><option value="medium" selected="">متوسط (1-100)</option><option value="hard">صعب (1-500)</option></select></div>
+        <div class="input-group"><label>عدد الأسئلة:</label><input type="number" id="count-input" value="10"></div>
+        <div class="input-group"><label>وقت التفكير (ثواني):</label><input type="number" id="time-input" value="10"></div>
+        <button class="start-btn" onclick="startVideo()">ابدأ اللعب الآن! 🚀</button>
+    </div>
+
+    <div id="video-screen">
+        <div class="watermark">قناة وسام التعليمية</div>
+        <div id="timer-box">10</div>
+        <div id="question-text" class="floating">?</div>
+        <div class="options-grid" id="options-container"></div>
+    </div>
+
+    <audio id="audio-tick"></audio>
+    <audio id="audio-win"></audio>
+
+    <script>
+        let config = {};
+        let currentStep = 0;
+        let lastAns = 0;
+
+        function speak(text) {
+            window.speechSynthesis.cancel();
+            const msg = new SpeechSynthesisUtterance(text);
+            msg.lang = 'ar-SA';
+            window.speechSynthesis.speak(msg);
+        }
+
+        function startVideo() {
+            const checkedOps = Array.from(document.querySelectorAll('.op-check:checked')).map(el => el.value);
+            if(checkedOps.length === 0) return alert("اختر عملية واحدة على الأقل!");
+
+            const selectedTheme = document.getElementById('theme-select').value;
+            if(selectedTheme !== 'default') document.body.className = selectedTheme;
+
+            config = {
+                ops: checkedOps,
+                diff: document.getElementById('diff-select').value,
+                total: parseInt(document.getElementById('count-input').value),
+                time: parseInt(document.getElementById('time-input').value)
+            };
+
+            document.getElementById('audio-tick').src = "https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3";
+            document.getElementById('audio-win').src = "https://assets.mixkit.co/active_storage/sfx/2019/2019-preview.mp3";
+            
+            document.getElementById('setup-screen').style.display = 'none';
+            document.getElementById('video-screen').style.display = 'flex';
+            playGame();
+        }
+
+        function generateMath() {
+            let max = config.diff === 'easy' ? 10 : config.diff === 'medium' ? 100 : 500;
+            let op = config.ops[Math.floor(Math.random() * config.ops.length)];
+            let n1, n2, ans;
+
+            if(op === '+') { n1 = Math.floor(Math.random() * max) + 1; n2 = Math.floor(Math.random() * max) + 1; ans = n1 + n2; }
+            else if(op === '-') { n1 = Math.floor(Math.random() * max) + 10; n2 = Math.floor(Math.random() * n1); ans = n1 - n2; }
+            else if(op === '×') { n1 = Math.floor(Math.random() * (max > 100 ? 25 : 12)) + 2; n2 = Math.floor(Math.random() * 10) + 2; ans = n1 * n2; }
+            else { n2 = Math.floor(Math.random() * 9) + 2; ans = Math.floor(Math.random() * 10) + 1; n1 = n2 * ans; }
+
+            let opts = new Set([ans]);
+            while(opts.size < 4) { let off = Math.floor(Math.random() * 10) - 5; if (off !== 0) opts.add(ans + off); }
+            return { q: `${n1} ${op} ${n2}`, ans, options: [...opts].sort(() => Math.random() - 0.5) };
+        }
+
+        function playGame() {
+            if (currentStep >= config.total) {
+                document.getElementById('video-screen').innerHTML = "<h1 style='color:white; font-size:4rem;'>أحسنت يا بطل! 🏆</h1>";
+                return;
+            }
+            currentStep++;
+            const data = generateMath();
+            lastAns = data.ans;
+            
+            document.getElementById('question-text').innerText = data.q;
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            const labels = ['أ', 'ب', 'ج', 'د'];
+
+            data.options.forEach((opt, i) => {
+                const card = document.createElement('div');
+                card.className = 'option-card animate-pop';
+                card.style.animationDelay = (i * 0.1) + 's';
+                card.innerHTML = `<div class="letter-label">${labels[i]}</div> ${opt}`;
+                if(opt === data.ans) card.id = 'correct-target';
+                container.appendChild(card);
+            });
+
+            speak("كم يساوي " + data.q.replace('×', ' ضرب ').replace('÷', ' تقسيم ').replace('-', ' ناقص '));
+
+            let timer = config.time;
+            document.getElementById('timer-box').innerText = timer;
+            let interval = setInterval(() => {
+                timer--;
+                document.getElementById('timer-box').innerText = timer;
+                if(timer >= 0) document.getElementById('audio-tick').play();
+                if(timer <= 0) { clearInterval(interval); showFinalAnswer(); }
+            }, 1000);
+        }
+
+        function showFinalAnswer() {
+            const correct = document.getElementById('correct-target');
+            if(correct) correct.classList.add('correct-glow');
+            document.getElementById('audio-win').play();
+            speak("الإجابة الصحيحة هي " + lastAns);
+            setTimeout(playGame, 4500);
+        }
+    </script>
+
+<script src="./script.js"></script></body></html>
